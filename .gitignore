@@ -1,0 +1,5 @@
+node_modules/
+npm-debug.log
+nginx/certs/*.key
+logs/nginx/*.log
+.DS_Store
