@@ -1,0 +1,6 @@
+$ docker compose ps
+WARN[0000] /home/ubu24/lab-0614-despliegue/docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion 
+NAME            IMAGE                     COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+daw0614_app     lab-0614-despliegue-app   "docker-entrypoint.s…"   app       35 seconds ago   Up 24 seconds (healthy)   3000/tcp
+daw0614_proxy   nginx:1.27-alpine         "/docker-entrypoint.…"   proxy     5 minutes ago    Up 5 minutes              0.0.0.0:80->80/tcp, [::]:80->80/tcp, 0.0.0.0:443->443/tcp, [::]:443->443/tcp
+

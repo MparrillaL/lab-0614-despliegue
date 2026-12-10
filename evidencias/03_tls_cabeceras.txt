@@ -1,0 +1,63 @@
+$ curl -kIv --resolve app.daw.local:443:127.0.0.1 https://app.daw.local/api/health
+* Added app.daw.local:443:127.0.0.1 to DNS cache
+* Hostname app.daw.local was found in DNS cache
+*   Trying 127.0.0.1:443...
+* ALPN: curl offers h2,http/1.1
+* TLSv1.3 (OUT), TLS handshake, Client hello (1):
+* SSL Trust: peer verification disabled
+* TLSv1.3 (IN), TLS handshake, Server hello (2):
+* TLSv1.3 (IN), TLS change cipher, Change cipher spec (1):
+* TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+* TLSv1.3 (IN), TLS handshake, Certificate (11):
+* TLSv1.3 (IN), TLS handshake, CERT verify (15):
+* TLSv1.3 (IN), TLS handshake, Finished (20):
+* TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+* TLSv1.3 (OUT), TLS handshake, Finished (20):
+* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / x25519 / RSASSA-PSS
+* ALPN: server accepted h2
+* Server certificate:
+*   subject: CN=app.daw.local; O=DAW; OU=DAW0614
+*   start date: Dec 10 10:39:49 2026 GMT
+*   expire date: Dec 10 10:39:49 2027 GMT
+*   issuer: CN=app.daw.local; O=DAW; OU=DAW0614
+*   Certificate level 0: Public key type RSA (2048/112 Bits/secBits), signed using sha256WithRSAEncryption
+*  SSL certificate verification failed, continuing anyway!
+* Established connection to app.daw.local (127.0.0.1 port 443) from 127.0.0.1 port 54042 
+* using HTTP/2
+* [HTTP/2] [1] OPENED stream for https://app.daw.local/api/health
+* [HTTP/2] [1] [:method: HEAD]
+* [HTTP/2] [1] [:scheme: https]
+* [HTTP/2] [1] [:authority: app.daw.local]
+* [HTTP/2] [1] [:path: /api/health]
+* [HTTP/2] [1] [user-agent: curl/8.18.0]
+* [HTTP/2] [1] [accept: */*]
+> HEAD /api/health HTTP/2
+> Host: app.daw.local
+> User-Agent: curl/8.18.0
+> Accept: */*
+> 
+* Request completely sent off
+* TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+* TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+< HTTP/2 200 
+HTTP/2 200 
+< server: nginx
+server: nginx
+< date: Thu, 10 Dec 2026 10:58:10 GMT
+date: Thu, 10 Dec 2026 10:58:10 GMT
+< content-type: application/json; charset=utf-8
+content-type: application/json; charset=utf-8
+< content-length: 76
+content-length: 76
+< etag: W/"4c-Y2NbQueXoK1+DSXQgPoN5bXXg7c"
+etag: W/"4c-Y2NbQueXoK1+DSXQgPoN5bXXg7c"
+< strict-transport-security: max-age=31536000; includeSubDomains
+strict-transport-security: max-age=31536000; includeSubDomains
+< x-content-type-options: nosniff
+x-content-type-options: nosniff
+< x-frame-options: DENY
+x-frame-options: DENY
+< 
+
+* Connection #0 to host app.daw.local:443 left intact
+

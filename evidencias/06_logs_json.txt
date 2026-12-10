@@ -1,0 +1,14 @@
+$ tail -n 5 logs/nginx/app_access.json.log
+{"time":"2026-12-10T10:56:19+00:00","remote_addr":"172.19.0.1","request_method":"HEAD","request_uri":"/api/health","status":200,"body_bytes_sent":0,"request_time":0.001,"http_referrer":"","http_user_agent":"curl/8.18.0","upstream_addr":"172.18.0.2:3000","upstream_response_time":"0.001","upstream_status":"200"}
+{"time":"2026-12-10T10:57:51+00:00","remote_addr":"172.19.0.1","request_method":"HEAD","request_uri":"/api/health","status":200,"body_bytes_sent":0,"request_time":0.001,"http_referrer":"","http_user_agent":"curl/8.18.0","upstream_addr":"172.18.0.2:3000","upstream_response_time":"0.001","upstream_status":"200"}
+{"time":"2026-12-10T10:57:51+00:00","remote_addr":"172.19.0.1","request_method":"GET","request_uri":"/api/info","status":200,"body_bytes_sent":270,"request_time":0.001,"http_referrer":"","http_user_agent":"curl/8.18.0","upstream_addr":"172.18.0.2:3000","upstream_response_time":"0.002","upstream_status":"200"}
+{"time":"2026-12-10T10:58:10+00:00","remote_addr":"172.19.0.1","request_method":"HEAD","request_uri":"/api/health","status":200,"body_bytes_sent":0,"request_time":0.002,"http_referrer":"","http_user_agent":"curl/8.18.0","upstream_addr":"172.18.0.2:3000","upstream_response_time":"0.002","upstream_status":"200"}
+{"time":"2026-12-10T10:58:10+00:00","remote_addr":"172.19.0.1","request_method":"GET","request_uri":"/api/info","status":200,"body_bytes_sent":270,"request_time":0.002,"http_referrer":"","http_user_agent":"curl/8.18.0","upstream_addr":"172.18.0.2:3000","upstream_response_time":"0.002","upstream_status":"200"}
+
+$ tail -n 5 logs/nginx/app_access.json.log | jq -c '{status, request_uri, request_time, upstream_addr, upstream_status}'
+{"status":200,"request_uri":"/api/health","request_time":0.001,"upstream_addr":"172.18.0.2:3000","upstream_status":"200"}
+{"status":200,"request_uri":"/api/health","request_time":0.001,"upstream_addr":"172.18.0.2:3000","upstream_status":"200"}
+{"status":200,"request_uri":"/api/info","request_time":0.001,"upstream_addr":"172.18.0.2:3000","upstream_status":"200"}
+{"status":200,"request_uri":"/api/health","request_time":0.002,"upstream_addr":"172.18.0.2:3000","upstream_status":"200"}
+{"status":200,"request_uri":"/api/info","request_time":0.002,"upstream_addr":"172.18.0.2:3000","upstream_status":"200"}
+

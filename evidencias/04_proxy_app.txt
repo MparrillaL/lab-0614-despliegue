@@ -1,0 +1,14 @@
+$ curl -ks --resolve app.daw.local:443:127.0.0.1 https://app.daw.local/api/info | jq
+{
+  "modulo": "0614 - Despliegue de Aplicaciones Web",
+  "entorno": "Laboratorio Integrador",
+  "hostname": "ac222c0791ab",
+  "protocolo_recibido": "https",
+  "ip_cliente_propagada": "172.19.0.1",
+  "headers": {
+    "host": "app.daw.local",
+    "x-forwarded-for": "172.19.0.1",
+    "x-forwarded-proto": "https"
+  }
+}
+

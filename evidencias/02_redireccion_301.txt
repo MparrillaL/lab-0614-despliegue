@@ -1,0 +1,10 @@
+$ curl -I --resolve app.daw.local:80:127.0.0.1 http://app.daw.local/api/health
+HTTP/1.1 301 Moved Permanently
+Server: nginx
+Date: Thu, 10 Dec 2026 10:58:10 GMT
+Content-Type: text/html
+Content-Length: 162
+Connection: keep-alive
+Location: https://app.daw.local/api/health
+
+

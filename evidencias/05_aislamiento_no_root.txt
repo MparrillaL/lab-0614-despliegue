@@ -1,0 +1,13 @@
+$ curl -I http://127.0.0.1:3000/api/health
+curl: (7) Failed to connect to 127.0.0.1 port 3000 after 0 ms: Could not connect to server
+
+$ docker exec daw0614_app whoami
+node
+
+$ docker exec daw0614_app id
+uid=1000(node) gid=1000(node) groups=1000(node)
+
+$ docker exec daw0614_app wget -q -T 3 --spider http://example.com && echo 'TIENE INTERNET' || echo 'SIN SALIDA A INTERNET (backend_net internal: true)'
+wget: bad address 'example.com'
+SIN SALIDA A INTERNET (backend_net internal: true)
+
