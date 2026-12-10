@@ -1,0 +1,36 @@
+version: '3.8'
+
+networks:
+  frontend_net:
+    driver: bridge
+  backend_net:
+    driver: bridge
+    internal: true
+
+services:
+  app:
+    build:
+      context: ./app
+      dockerfile: Dockerfile
+    container_name: daw0614_app
+    restart: unless-stopped
+    networks:
+      - backend_net
+
+  proxy:
+    image: nginx:1.27-alpine
+    container_name: daw0614_proxy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/conf.d:/etc/nginx/conf.d:ro
+      - ./nginx/certs:/etc/nginx/certs:ro
+      - ./logs/nginx:/var/log/nginx
+    networks:
+      - frontend_net
+      - backend_net
+    depends_on:
+      app:
+        condition: service_healthy
